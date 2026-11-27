@@ -16,13 +16,14 @@ import { buildWhatsAppLink, cn, currencyTnd, formatCurrency, formatNumber, resol
 import { useGarageStore } from "@/store/favorites";
 import { translateVehicleValue, useLanguage } from "@/lib/site-language";
 import { useAedToTndRate } from "@/hooks/use-exchange-rate";
+import { MobileCarCard } from "@/components/mobile-car-card";
 
 type CarImage = {
   url: string;
   alt?: string;
 };
 
-type CarFront = {
+export type CarFront = {
   _id: string;
   slug: string;
   name: string;
@@ -30,7 +31,7 @@ type CarFront = {
   model: string;
   category?: string;
   year: number;
-  mileage: number;
+  mileage?: number | null;
   price?: number | null;
   priceType?: string;
   status?: string;
@@ -40,17 +41,31 @@ type CarFront = {
   transmission?: string;
   engineCapacity?: number | null;
   regionalSpecs?: string;
+  seats?: number | null;
+  location?: string;
+  exportStatus?: string;
   badges?: string[];
   images?: CarImage[];
 };
 
-export function CarCard({
-  car,
-  variant = "grid"
-}: {
+type CarCardProps = {
   car: CarFront;
   variant?: "grid" | "list";
-}) {
+};
+
+export function CarCard(props: CarCardProps) {
+  return (
+    <>
+      <DesktopCarCard {...props} />
+      <MobileCarCard {...props} />
+    </>
+  );
+}
+
+function DesktopCarCard({
+  car,
+  variant = "grid"
+}: CarCardProps) {
   const { favorites, compare, toggleFavorite, toggleCompare } = useGarageStore();
   const { language, t } = useLanguage();
   const { rate: aedToTndRate } = useAedToTndRate();
@@ -71,7 +86,7 @@ export function CarCard({
     name: car.name,
     slug: car.slug,
     price: car.price,
-    mileage: car.mileage,
+    mileage: car.mileage ?? undefined,
     year: car.year
   });
   const specs = [
@@ -105,9 +120,10 @@ export function CarCard({
 
   return (
     <article
+      data-desktop-car-card={variant}
       className={cn(
         "group overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-white/10 dark:bg-zinc-900",
-        isList ? "grid gap-0 md:grid-cols-[320px_1fr]" : "car-card-grid flex min-w-0 flex-col"
+        isList ? "hidden gap-0 sm:grid md:grid-cols-[320px_1fr]" : "car-card-grid hidden min-w-0 flex-col sm:flex"
       )}
     >
       <div className={cn("car-card-photo relative overflow-hidden bg-zinc-100 dark:bg-zinc-800", isList ? "h-64 md:h-full" : "h-56")}>

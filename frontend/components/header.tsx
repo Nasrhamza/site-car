@@ -39,6 +39,9 @@ export function Header() {
   const [carsMenuOpen, setCarsMenuOpen] = useState(false);
   const { language, setLanguage, t } = useLanguage();
   const isAdminRoute = pathname.startsWith("/admin");
+  const isPublicSellerPage = pathname === "/seller/request-account";
+  const showMobileDock = !isAdminRoute && pathname !== "/login"
+    && (!pathname.startsWith("/seller") || isPublicSellerPage);
   const navLinks = [
     { href: "/", label: t.nav[0], mobileLabel: language === "ar" ? "الرئيسية" : "Home", icon: Home },
     { href: "/catalogue", label: t.nav[1], mobileLabel: language === "ar" ? "السيارات" : "Cars", icon: CarFront },
@@ -82,16 +85,41 @@ export function Header() {
     router.refresh();
   };
 
+  const renderMobileLinks = (dock = false) => navLinks.map((item) => {
+    const accountTab = item.href === "/seller/request-account" && Boolean(adminUser || sellerUser);
+    const href = accountTab ? authHref : item.href;
+    const Icon = accountTab ? LayoutDashboard : item.icon;
+    const label = accountTab ? (language === "ar" ? "حسابي" : "Account") : item.mobileLabel;
+    const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`) || (href === "/catalogue" && (pathname.startsWith("/voitures/") || pathname.startsWith("/categorie/"))) || (href === "/seller/request-account" && pathname === "/seller/login");
+
+    return (
+      <Link
+        key={item.href}
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "flex min-w-0 flex-col items-center justify-center px-1 text-[10px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand",
+          dock ? "min-h-12 gap-0.5 rounded-lg py-1.5 font-semibold" : "min-h-14 gap-1 rounded-2xl py-2 font-bold sm:text-xs",
+          active ? "bg-brand/10 text-brand dark:bg-brand/20 dark:text-rose-300" : "text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-white/5"
+        )}
+      >
+        <Icon aria-hidden="true" className={cn("shrink-0", dock ? "size-[18px]" : "h-5 w-5")} strokeWidth={dock ? 1.75 : undefined} />
+        <span className="max-w-full truncate">{label}</span>
+      </Link>
+    );
+  });
+
   return (
-    <header onMouseLeave={() => setCarsMenuOpen(false)} className="mobile-app-header sticky top-0 z-50 lg:px-5 lg:pb-3">
+    <>
+    <header onMouseLeave={() => setCarsMenuOpen(false)} className={cn("mobile-app-header sticky top-0 z-50 lg:px-5 lg:pb-3", showMobileDock && "max-sm:fixed max-sm:inset-x-0")}>
       <div className="header-glass-shell mx-auto max-w-7xl lg:rounded-full">
-      <div className="app-header-content container-premium flex h-16 items-center justify-between gap-3 lg:h-[72px]">
+      <div className={cn("app-header-content container-premium flex h-16 items-center justify-between gap-3 lg:h-[72px]", showMobileDock && "max-sm:h-[60px]")}>
         <div className="flex min-w-0 items-center gap-3">
-          <Link href="/" className="flex min-w-0 items-center gap-3">
-            <BrandLogo priority compact className="h-11 w-11 sm:h-12 sm:w-12" />
-            <div className="hidden min-w-0 sm:block">
-              <p className="truncate text-sm font-semibold text-zinc-950 lg:text-white dark:text-white">ALHADUNICARS</p>
-              <p className="text-xs text-zinc-500 lg:text-white/55 dark:text-zinc-400 dark:lg:text-white/55">{language === "ar" ? "سوق سيارات وتصدير من دبي" : "Dubai car marketplace"}</p>
+          <Link href="/" className={cn("flex min-w-0 items-center gap-3", showMobileDock && "max-sm:gap-1.5")}>
+            <BrandLogo priority compact className={cn("h-11 w-11 shrink-0 sm:h-12 sm:w-12", showMobileDock && "max-sm:size-9")} />
+            <div className={cn("hidden min-w-0 sm:block", showMobileDock && "min-[375px]:block")}>
+              <p className="truncate text-sm font-semibold text-zinc-950 max-sm:text-[11px] lg:text-white dark:text-white">ALHADUNICARS</p>
+              <p className="hidden text-xs text-zinc-500 sm:block lg:text-white/55 dark:text-zinc-400 dark:lg:text-white/55">{language === "ar" ? "سوق سيارات وتصدير من دبي" : "Dubai car marketplace"}</p>
             </div>
           </Link>
         </div>
@@ -173,7 +201,7 @@ export function Header() {
             target="_blank"
             rel="noreferrer"
             aria-label={t.whatsapp}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white sm:w-auto sm:px-4"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand text-sm font-semibold text-white max-sm:rounded-md sm:w-auto sm:px-4"
           >
             <FaWhatsapp aria-hidden="true" className="h-5 w-5" />
             <span className="hidden sm:inline">{t.whatsapp}</span>
@@ -182,7 +210,7 @@ export function Header() {
           <button
               type="button"
               onClick={() => setLanguage(language === "en" ? "ar" : "en")}
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-zinc-200 bg-white text-xs font-bold text-zinc-700 dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200"
+              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-zinc-200 bg-white text-xs font-bold text-zinc-700 max-sm:rounded-md dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-200"
               aria-label={language === "ar" ? "التغيير إلى الإنجليزية" : "Switch to Arabic"}
             >
               {language === "en" ? "العربية" : "EN"}
@@ -193,7 +221,7 @@ export function Header() {
           <button
             onClick={toggleTheme}
             type="button"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-900 dark:border-white/10 dark:bg-zinc-900 dark:text-white"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-zinc-200 bg-white text-zinc-900 max-sm:rounded-md dark:border-white/10 dark:bg-zinc-900 dark:text-white"
             aria-label={isDarkTheme ? (language === "ar" ? "الوضع الفاتح" : "Light mode") : (language === "ar" ? "الوضع الداكن" : "Dark mode")}
             title={isDarkTheme ? (language === "ar" ? "الوضع الفاتح" : "Light mode") : (language === "ar" ? "الوضع الداكن" : "Dark mode")}
           >
@@ -202,15 +230,8 @@ export function Header() {
         </div>
       </div>
 
-      <nav data-mobile-navigation aria-label={language === "ar" ? "التنقل الرئيسي" : "Mobile navigation"} className="mobile-app-navigation grid grid-cols-5 gap-1 border-t border-zinc-100 pb-2 pt-1 lg:hidden dark:border-white/5">
-        {navLinks.map((item) => {
-          const accountTab = item.href === "/seller/request-account" && Boolean(adminUser || sellerUser);
-          const href = accountTab ? authHref : item.href;
-          const Icon = accountTab ? LayoutDashboard : item.icon;
-          const label = accountTab ? (language === "ar" ? "حسابي" : "Account") : item.mobileLabel;
-          const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`) || (href === "/catalogue" && (pathname.startsWith("/voitures/") || pathname.startsWith("/categorie/"))) || (href === "/seller/request-account" && pathname === "/seller/login");
-          return <Link key={item.href} href={href} aria-current={active ? "page" : undefined} className={cn("flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-[10px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand sm:text-xs", active ? "bg-brand/10 text-brand dark:bg-brand/20 dark:text-rose-300" : "text-zinc-500 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-white/5")}><Icon aria-hidden="true" className="h-5 w-5 shrink-0" /><span className="max-w-full truncate">{label}</span></Link>;
-        })}
+      <nav data-mobile-navigation aria-label={language === "ar" ? "التنقل الرئيسي" : "Mobile navigation"} className={cn("mobile-app-navigation grid-cols-5 gap-1 border-t border-zinc-100 pb-2 pt-1 lg:hidden dark:border-white/5", showMobileDock ? "hidden sm:grid" : "grid")}>
+        {renderMobileLinks()}
       </nav>
       </div>
 
@@ -233,6 +254,15 @@ export function Header() {
       </AnimatePresence>
 
     </header>
+    {showMobileDock ? (
+      <>
+        <div className="site-header-spacer" aria-hidden="true" />
+        <nav data-mobile-dock aria-label={language === "ar" ? "التنقل الرئيسي" : "Mobile navigation"} className="site-mobile-dock mobile-app-navigation fixed inset-x-0 bottom-0 z-[55] grid grid-cols-5 gap-1 border-t border-zinc-200 bg-white pt-1.5 dark:border-white/10 dark:bg-zinc-950 sm:hidden">
+          {renderMobileLinks(true)}
+        </nav>
+      </>
+    ) : null}
+    </>
   );
 }
 

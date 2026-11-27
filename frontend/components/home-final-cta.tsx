@@ -26,9 +26,9 @@ export function HomeFinalCta({ imageUrl }: { imageUrl?: string }) {
             <p className="mt-4 max-w-xl text-sm leading-7 text-white/65 sm:text-base">{ar ? "أرسل لنا ما تبحث عنه وسنساعدك في الوصول إلى أفضل اختيار متوفر." : "Tell us what you need and our team will help you find the strongest available match."}</p>
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link href="/catalogue" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-zinc-100">{t.inventory}<ArrowRight className="h-4 w-4 rtl:rotate-180" /></Link>
+              <Link href="/catalogue" className="mobile-action mobile-action--secondary inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-extrabold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-zinc-100">{t.inventory}<ArrowRight aria-hidden="true" className="h-4 w-4 max-sm:order-first rtl:rotate-180" /></Link>
 
-              <a href={buildWhatsAppUrl(ar ? "مرحباً، أبحث عن مركبة وأريد المساعدة في الاختيار." : "Hello, I am looking for a vehicle and would like help choosing.")} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-emerald-600"><MessageCircle className="h-4 w-4" />{t.whatsapp}</a>
+              <a href={buildWhatsAppUrl(ar ? "مرحباً، أبحث عن مركبة وأريد المساعدة في الاختيار." : "Hello, I am looking for a vehicle and would like help choosing.")} target="_blank" rel="noreferrer" className="mobile-action mobile-action--contact inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-6 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-emerald-600"><MessageCircle aria-hidden="true" className="h-4 w-4" />{t.whatsapp}</a>
             </div>
           </div>
         </motion.div>

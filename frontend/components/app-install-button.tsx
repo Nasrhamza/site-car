@@ -87,7 +87,7 @@ export function AppInstallButton() {
     ];
 
   return <>
-    <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={ar ? "تثبيت التطبيق" : "Install app"} title={ar ? "تثبيت التطبيق" : "Install app"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand/20 bg-brand/5 text-brand transition hover:bg-brand/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand">
+    <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={ar ? "تثبيت التطبيق" : "Install app"} title={ar ? "تثبيت التطبيق" : "Install app"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand/20 bg-brand/5 text-brand transition hover:bg-brand/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand max-sm:rounded-md">
       <Download aria-hidden="true" className="h-5 w-5" />
     </button>
     {mounted && createPortal(

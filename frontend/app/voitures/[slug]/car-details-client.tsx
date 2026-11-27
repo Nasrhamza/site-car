@@ -346,11 +346,11 @@ export default function CarDetailsClient({ initialData }: { initialData: any }) 
 
         {similar?.length > 0 ? <section className="mt-14 border-t border-zinc-200 pt-10">
           <div className="flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.3em] text-brand">ALHADUNICARS</p><h2 className="mt-2 text-3xl font-extrabold text-zinc-950 sm:text-4xl">{copy.similar}</h2></div><Link href="/catalogue" className="hidden rounded-full border border-zinc-200 px-4 py-2 text-sm font-bold sm:inline-flex">{copy.inventory}</Link></div>
-          <div data-car-grid className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-6 xl:grid-cols-3">{similar.map((item: any) => <CarCard key={item._id} car={item} />)}</div>
+          <div data-car-grid className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">{similar.map((item: any) => <CarCard key={item._id} car={item} />)}</div>
         </section> : null}
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-zinc-200 bg-white/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_35px_rgba(15,23,42,.14)] backdrop-blur-xl xl:hidden dark:border-white/10 dark:bg-zinc-950/95">
+      <div data-vehicle-contact-bar className="fixed inset-x-0 bottom-0 z-[60] border-t border-zinc-200 bg-white/95 px-4 pb-[max(.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_35px_rgba(15,23,42,.14)] backdrop-blur-xl xl:hidden dark:border-white/10 dark:bg-zinc-950/95">
         <div className="mx-auto grid max-w-2xl grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2">
           <div className="min-w-0">
             <p className="price-attention max-w-full truncate text-sm font-black text-brand">{safePrice ? currency(safePrice) : language === "ar" ? "السعر عند الطلب" : "Price on request"}</p>

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import type { ReadonlyURLSearchParams } from "next/navigation";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
@@ -218,8 +219,8 @@ export default function CataloguePage() {
   return (
     <div className="container-premium section-spacing mobile-inventory-section">
       <div className="mb-5 max-w-3xl sm:mb-10">
-        <p className="gradient-text text-sm font-semibold uppercase tracking-[0.3em]">{language === "ar" ? "المعرض" : "Inventory"}</p>
-        <h1 className="mt-3 font-serif text-3xl font-bold sm:text-5xl">{language === "ar" ? "المركبات المتوفرة" : "Available vehicles"}</h1>
+        <p className="gradient-text hidden text-sm font-semibold uppercase tracking-[0.3em] sm:block">{language === "ar" ? "المعرض" : "Inventory"}</p>
+        <h1 className="mobile-editorial-heading text-3xl font-bold max-sm:tracking-tight sm:mt-3 sm:font-serif sm:text-5xl">{language === "ar" ? "المركبات المتوفرة" : "Available vehicles"}</h1>
       </div>
 
       <SearchFilters
@@ -242,13 +243,13 @@ export default function CataloguePage() {
       ) : null}
 
       {loading ? (
-        <div className={`mt-5 grid gap-2.5 sm:mt-6 sm:gap-4 ${view === "grid" ? "grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "grid-cols-1"}`}>
+        <div aria-hidden="true" className={`mt-5 grid grid-cols-1 gap-4 sm:mt-6 ${view === "grid" ? "sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : ""}`}>
           {Array.from({ length: 6 }).map((_, index) => (
-            <div key={index} className="h-[360px] animate-pulse rounded-[24px] border bg-zinc-100 dark:bg-white/5" />
+            <div key={index} className={`animate-pulse rounded-[24px] border bg-zinc-100 dark:bg-white/5 sm:h-[360px] ${view === "grid" ? "h-[380px]" : "h-56"}`} />
           ))}
         </div>
       ) : (
-        <div data-car-grid className={`mt-5 grid gap-2.5 sm:mt-6 sm:gap-4 ${view === "grid" ? "grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "grid-cols-1"}`}>
+        <div data-car-grid className={`mt-5 grid grid-cols-1 gap-4 sm:mt-6 ${view === "grid" ? "sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : ""}`}>
           {cars.map((car) => <CarCard key={car._id} car={car} variant={view} />)}
         </div>
       )}
@@ -281,8 +282,9 @@ export default function CataloguePage() {
         <div className="mt-10 text-center">
           <button
             onClick={() => setParams((prev) => ({ ...prev, page: prev.page + 1 }))}
-            className="rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5"
+            className="mobile-action mobile-action--primary rounded-full bg-brand px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5"
           >
+            <ChevronDown aria-hidden="true" className="size-4 sm:hidden" />
             {language === "ar" ? "تحميل المزيد" : "Load more"}
           </button>
         </div>
